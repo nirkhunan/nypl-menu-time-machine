@@ -4,7 +4,7 @@ An interactive scroll/slider timeline built on the New York Public Library's *Wh
 
 Drag the slider and watch the price of a cup of coffee, a sirloin steak dinner, and a lobster dinner actually move across 150 years, with each price linked to the real digitized menu scan it was transcribed from.
 
-**[Live demo →](#)** *(update once deployed, e.g. via GitHub Pages)*
+**[Live demo →](https://nirkhunan.github.io/nypl-menu-time-machine/)**
 
 ## What it shows
 
