@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Menu Time Machine — 150 Years of Restaurant Prices</title>
+<meta name="description" content="Drag through 150 years of real NYPL menus to watch the price of coffee, steak, and lobster climb — every number pulled from an actual digitized menu.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍽️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <p class="eyebrow">NYPL Buttolph Collection · 1850–1999</p>
+  <h1>The Menu Time Machine</h1>
+  <p class="dek">150 years of real restaurant prices, pulled straight from digitized menus in the New York Public Library's <a href="https://digitalcollections.nypl.org/collections/the-frank-e-buttolph-collection-of-menus" target="_blank" rel="noopener">Buttolph Collection</a>. Drag the slider — watch the price climb, and the actual menu swap in behind it.</p>
+</header>
+
+<main class="stage">
+
+  <nav class="tabs" role="tablist" aria-label="Choose a dish">
+    <button class="tab" data-cat="coffee" role="tab" aria-selected="true">
+      <span class="tab-icon" aria-hidden="true">☕</span> Coffee
+    </button>
+    <button class="tab" data-cat="steak" role="tab" aria-selected="false">
+      <span class="tab-icon" aria-hidden="true">🥩</span> Steak
+    </button>
+    <button class="tab" data-cat="lobster" role="tab" aria-selected="false">
+      <span class="tab-icon" aria-hidden="true">🦞</span> Lobster
+    </button>
+  </nav>
+
+  <div class="reveal">
+    <div class="reveal-image-col">
+      <div class="scan-frame">
+        <img id="scan-img" class="scan-img" alt="Scan of a historical restaurant menu">
+        <div id="scan-loading" class="scan-loading" aria-hidden="true"></div>
+        <button id="marker" class="marker" type="button" aria-label="Price location on this menu">
+          <span class="marker-ping"></span>
+          <span class="marker-dot"></span>
+        </button>
+        <div id="marker-tag" class="marker-tag"></div>
+      </div>
+      <p class="scan-caption">
+        <span id="citation-venue"></span>
+        <a id="citation-link" href="#" target="_blank" rel="noopener">View this menu at NYPL →</a>
+      </p>
+    </div>
+
+    <div class="reveal-data-col">
+      <div class="data-card">
+        <p id="decade-label" class="decade-label">1850s</p>
+        <p id="hero-price" class="hero-price">$0.00</p>
+        <p id="dish-label" class="dish-label">Cup of Coffee</p>
+        <p id="delta-label" class="delta-label"></p>
+        <p id="sparse-note" class="sparse-note" hidden>No menus from this decade have been digitized — showing the nearest year on record.</p>
+
+        <div class="chart-wrap">
+          <svg id="chart" viewBox="0 0 480 160" preserveAspectRatio="none" aria-label="Price over time chart"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline">
+    <input id="slider" class="slider" type="range" min="1850" max="1990" step="1" value="1850" aria-label="Drag to travel through time">
+    <div id="ticks" class="ticks"></div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>Prices are decade medians computed from real menu-item records in NYPL's <em>What's on the Menu?</em> open dataset (2021-08-01 export, digitized from the Buttolph Collection, ~17,500 menus / 1.3M priced dish entries). Each highlighted price links back to the specific menu it was transcribed from. The dataset is unevenly sampled across the archive's 150 years — some decades (like the 1870s) have almost no digitized menus, which this timeline shows honestly rather than smoothing over.</p>
+  <p>Menu scans are unedited historical artifacts and may contain outdated or offensive imagery and language typical of their era.</p>
+  <p>Data: <a href="http://menus.nypl.org/data" target="_blank" rel="noopener">NYPL "What's on the Menu?"</a> (site retired Jan 2025; data preserved) · Built with Claude Code · <a href="https://github.com" target="_blank" rel="noopener" id="repo-link">Source on GitHub</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
